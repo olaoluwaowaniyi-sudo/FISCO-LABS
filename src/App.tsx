@@ -1,4 +1,5 @@
-import { useEffect, useState, type CSSProperties } from 'react'
+import { useEffect, useState } from 'react'
+import OhmsLawExperiment from './OhmsLawExperiment'
 
 type Route = 'home' | 'ohms-law'
 
@@ -104,127 +105,6 @@ function HomePage() {
   )
 }
 
-function OhmsLawPage() {
-  const [voltage, setVoltage] = useState(6)
-  const [resistance, setResistance] = useState(20)
-  const current = resistance > 0 ? voltage / resistance : 0
-
-  return (
-    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
-      <div className="flex flex-col justify-between gap-4 border-b-2 border-ink pb-5 sm:flex-row sm:items-end">
-        <div>
-          <p className="eyebrow">Experiment 01</p>
-          <h1 className="mt-2 text-3xl font-black sm:text-5xl">Ohm&apos;s Law</h1>
-        </div>
-        <p className="formula border-2 border-ink bg-yellow px-3 py-2 text-sm font-bold">
-          I = V / R
-        </p>
-      </div>
-
-      <div className="mt-6 grid gap-6 lg:grid-cols-[340px_1fr]">
-        <section className="border-2 border-ink bg-white p-5" aria-label="Circuit controls">
-          <h2 className="text-xl font-black">Circuit controls</h2>
-
-          <div className="mt-6">
-            <div className="mb-3 flex items-center justify-between">
-              <label htmlFor="voltage" className="font-bold">
-                Voltage
-              </label>
-              <output htmlFor="voltage" className="value-box">
-                {voltage} V
-              </output>
-            </div>
-            <input
-              id="voltage"
-              type="range"
-              min="0"
-              max="12"
-              step="0.5"
-              value={voltage}
-              onChange={(event) => setVoltage(Number(event.target.value))}
-              className="lab-slider"
-            />
-            <div className="mt-2 flex justify-between text-xs font-bold text-muted">
-              <span>0 V</span>
-              <span>12 V</span>
-            </div>
-          </div>
-
-          <div className="mt-7">
-            <div className="mb-3 flex items-center justify-between">
-              <label htmlFor="resistance" className="font-bold">
-                Resistance
-              </label>
-              <output htmlFor="resistance" className="value-box">
-                {resistance} Ω
-              </output>
-            </div>
-            <input
-              id="resistance"
-              type="range"
-              min="1"
-              max="100"
-              step="1"
-              value={resistance}
-              onChange={(event) => setResistance(Number(event.target.value))}
-              className="lab-slider"
-            />
-            <div className="mt-2 flex justify-between text-xs font-bold text-muted">
-              <span>1 Ω</span>
-              <span>100 Ω</span>
-            </div>
-          </div>
-
-          <div className="mt-7 border-t-2 border-ink pt-5">
-            <p className="text-sm font-bold text-muted">Calculated current</p>
-            <p className="mt-1 text-4xl font-black text-blue">
-              {current.toFixed(3)} <span className="text-lg">A</span>
-            </p>
-          </div>
-        </section>
-
-        <section
-          className="experiment-canvas min-h-[420px] border-2 border-ink bg-paper p-4 sm:p-6"
-          aria-label="Ohm's Law circuit visualization"
-        >
-          <div className="flex items-center justify-between">
-            <p className="text-sm font-black uppercase tracking-[0.12em]">Live circuit</p>
-            <p className="status-light">
-              <span aria-hidden="true" />
-              {voltage === 0 ? 'No power' : 'Active'}
-            </p>
-          </div>
-
-          <div className="circuit-grid mt-5 flex min-h-[330px] items-center justify-center overflow-hidden border-2 border-ink bg-white px-4">
-            <div className="circuit" aria-label={`Voltage ${voltage} volts, resistance ${resistance} ohms`}>
-              <div className="battery" aria-hidden="true">
-                <span className="battery-plus">+</span>
-                <strong>{voltage}</strong>
-                <span>V</span>
-              </div>
-              <div className="wire wire-top" aria-hidden="true" />
-              <div className="wire wire-right" aria-hidden="true" />
-              <div className="wire wire-bottom" aria-hidden="true" />
-              <div className="wire wire-left" aria-hidden="true" />
-              <div className="resistor" aria-hidden="true">
-                <span />
-                <strong>{resistance} Ω</strong>
-              </div>
-              <div
-                className="electron-path"
-                style={{ '--speed': `${Math.max(1.2, 8 - current * 5)}s` } as CSSProperties}
-                aria-hidden="true"
-              >
-                {voltage > 0 && resistance > 0 && <span className="electron" />}
-              </div>
-            </div>
-          </div>
-        </section>
-      </div>
-    </main>
-  )
-}
-
 export default function App() {
   const [route, setRoute] = useState<Route>(getRoute)
 
@@ -237,7 +117,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-paper">
       <Nav route={route} />
-      {route === 'ohms-law' ? <OhmsLawPage /> : <HomePage />}
+      {route === 'ohms-law' ? <OhmsLawExperiment /> : <HomePage />}
     </div>
   )
 }

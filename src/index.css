@@ -104,9 +104,10 @@ textarea {
 
 .lab-slider {
   width: 100%;
-  height: 24px;
+  min-height: 36px;
   accent-color: #3567d4;
   cursor: pointer;
+  touch-action: pan-y;
 }
 
 .status-light {
@@ -132,98 +133,142 @@ textarea {
   background-size: 20px 20px;
 }
 
-.circuit {
-  position: relative;
-  width: min(520px, 88%);
-  height: 240px;
-  border: 4px solid #18233a;
+.circuit-diagram {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  overflow: visible;
 }
 
-.battery {
-  position: absolute;
-  bottom: -24px;
-  left: 50%;
-  display: flex;
-  width: 82px;
-  height: 44px;
-  align-items: center;
-  justify-content: center;
-  border: 3px solid #18233a;
-  background: #ffd84d;
-  transform: translateX(-50%);
-  z-index: 3;
+.circuit-wires {
+  fill: none;
+  stroke: #18233a;
+  stroke-width: 6;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
 }
 
-.battery-plus {
-  position: absolute;
-  top: -18px;
-  font-size: 1rem;
+.circuit-battery line,
+.circuit-resistor path,
+.circuit-bulb path,
+.circuit-ammeter > rect:first-child {
+  fill: #ffd84d;
+  stroke: #18233a;
+  stroke-width: 5;
+}
+
+.circuit-polarity,
+.circuit-part-label {
+  fill: #18233a;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 14px;
   font-weight: 900;
 }
 
-.battery strong {
-  font-size: 1.25rem;
+.circuit-resistor rect {
+  fill: #dce8ff;
+  stroke: #18233a;
+  stroke-width: 3;
 }
 
-.battery span:last-child {
-  margin-left: 2px;
-  font-size: 0.75rem;
+.circuit-resistor path {
+  fill: none;
 }
 
-.resistor {
-  position: absolute;
-  top: -26px;
-  left: 50%;
-  display: flex;
-  width: 110px;
-  height: 48px;
-  align-items: center;
-  justify-content: center;
-  border: 3px solid #18233a;
-  background: #dce8ff;
-  transform: translateX(-50%);
-  z-index: 3;
+.bulb-halo {
+  fill: #ffd84d;
+  transition: opacity 180ms ease;
 }
 
-.resistor strong {
-  font-size: 0.75rem;
+.bulb-globe {
+  fill: #aab3c4;
+  stroke: #18233a;
+  stroke-width: 5;
+  transition: fill 180ms ease, opacity 180ms ease, filter 180ms ease;
 }
 
-.electron-path {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
+.bulb-globe-on {
+  fill: #ffe66d;
+  filter: drop-shadow(0 0 9px #ffd84d);
 }
 
-.electron {
-  position: absolute;
-  width: 10px;
-  height: 10px;
+.circuit-bulb .bulb-filament {
+  fill: none;
+  stroke: #18233a;
+  stroke-width: 4;
+}
+
+.circuit-bulb .bulb-base {
+  fill: #dce8ff;
+  stroke: #18233a;
+  stroke-width: 4;
+}
+
+.circuit-ammeter > rect:first-child {
+  fill: #dce8ff;
+}
+
+.ammeter-screen {
+  fill: #14251d;
+  stroke: #18233a;
+  stroke-width: 2;
+}
+
+.ammeter-reading,
+.ammeter-unit {
+  fill: #a8ffae;
+  font-family: "Courier New", Courier, monospace;
+  font-weight: 900;
+}
+
+.ammeter-reading {
+  font-size: 23px;
+}
+
+.ammeter-unit {
+  font-size: 14px;
+}
+
+.result-card {
   border: 2px solid #18233a;
-  background: #3567d4;
-  animation: circuit-flow var(--speed, 3s) linear infinite;
+  background: #fff;
+  padding: 0.9rem 1rem;
+  box-shadow: 4px 4px 0 #18233a;
 }
 
-@keyframes circuit-flow {
-  0% { top: -7px; left: -7px; }
-  24% { top: -7px; left: calc(100% - 3px); }
-  49% { top: calc(100% - 3px); left: calc(100% - 3px); }
-  74% { top: calc(100% - 3px); left: -7px; }
-  100% { top: -7px; left: -7px; }
+.result-card dt {
+  color: #667085;
+  font-size: 0.75rem;
+  font-weight: 900;
+  text-transform: uppercase;
 }
 
-@media (max-width: 640px) {
-  .nav-link {
-    padding: 0.45rem;
-    font-size: 0.75rem;
+.result-card dd {
+  margin: 0.35rem 0 0;
+  font-size: 1.6rem;
+  font-weight: 900;
+}
+
+.result-card dd span {
+  color: #3567d4;
+  font-size: 1rem;
+}
+
+.result-card-current {
+  background: #dce8ff;
+}
+
+@media (max-width: 420px) {
+  .circuit-grid {
+    padding: 0.35rem;
   }
 
-  .circuit {
-    width: 88%;
-    height: 220px;
+  .circuit-part-label {
+    font-size: 17px;
   }
 
-  .shadow-pixel {
-    box-shadow: 5px 5px 0 #18233a;
+  .circuit-polarity {
+    font-size: 17px;
   }
 }

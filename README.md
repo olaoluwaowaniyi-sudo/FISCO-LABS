@@ -6,7 +6,7 @@ FISCO LABS is an interactive virtual science laboratory designed to help seconda
 
 The long-term vision is to allow students to get an immerse understanding of science topics and practicals through ultra high and dynamic stimulations that explains science concepts. But we are starting with a few concepts in Physics, then expand futher.
 
-**Current development stage:** Day 1 — Foundation & Project Shell
+**Current development stage:** Day 2 — Interactive Ohm's Law Experiment
 
 ---
 
@@ -16,22 +16,24 @@ Learning physics can be challenging when students cannot easily visualize the co
 
 FISCO LABS aims to bridge this gap by providing a digital environment where students can explore physics concepts through virtual experiments.
 
-The initial development focuses on establishing the application structure, user interface, and navigation required for future interactive simulations and AI-powered experiment generation.
+FISCO LABS is being developed through focused milestones, progressing from its application foundation to interactive physics simulations and future AI-powered experiment generation.
 
-## Current Features (Day 1)
+## Current Features (Day 2)
 
-The first development milestone establishes the application's foundation.
+The application foundation now includes a live Ohm's Law circuit simulation.
 
 - **Home Page:** A landing page introducing the FISCO LABS physics experiment platform.
 - **Physics Question Input:** A text area labelled "Ask a physics question" where students can enter physics-related questions.
-- **Generate Experiment Interface:** A button labelled "Generate Experiment", establishing the initial interaction point for future AI-powered experiment generation.
-- **Ohm's Law Experiment Page:** A dedicated page for the first planned physics experiment.
-- **Experiment Controls:** Placeholder controls for voltage (0–12V) and resistance (1–100 ohms).
+- **Generate Experiment Interface:** An input-validation placeholder; AI-powered experiment generation is not connected yet.
+- **Ohm's Law Experiment Page:** A dedicated interactive circuit demonstrating the relationship between voltage, resistance, and current.
+- **Experiment Controls:** Live voltage (0–12V) and resistance (1–100 ohms) sliders.
+- **Live Calculation:** Current is calculated as `I = V / R` and shown to two decimal places in both the results and a digital ammeter.
+- **Pixel-Style Circuit:** Battery, resistor, bulb, and ammeter are connected in a responsive SVG diagram. Illustrative bulb brightness increases with normalized current; it does not represent actual bulb power or measured light output.
 - **Basic Navigation:** Navigation between the home page and the Ohm's Law experiment page.
 - **Responsive Interface:** A mobile-friendly foundation for different screen sizes.
 - **Retro-Inspired Design:** A clean interface influenced by classic 8-bit and pixel-style aesthetics.
 
-*Note: These are the Day 1 foundation features. The actual circuit simulation, real-time physics calculations, and AI-powered experiment generation are planned for subsequent development stages.*
+*Note: The circuit simulation and real-time Ohm's Law calculations are implemented. AI-powered experiment generation remains planned and is not currently connected to a backend.*
 
 ## 🧪 Planned Experiments
 
@@ -109,7 +111,7 @@ Open the local URL displayed in your terminal to access FISCO LABS.
 PixelLab is being developed through a seven-day execution plan.
 
 - [x] Day 1: Foundation and React application shell.
-- [ ] Day 2: Interactive Ohm's Law simulation.
+- [x] Day 2: Interactive Ohm's Law simulation.
 - [ ] Day 3: AI-powered physics question understanding.
 - [ ] Day 4: Projectile Motion experiment.
 - [ ] Day 5: Third experiment and educational explanations.

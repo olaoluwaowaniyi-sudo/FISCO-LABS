@@ -1,0 +1,229 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #18233a;
+  --color-blue: #3567d4;
+  --color-blue-soft: #dce8ff;
+  --color-paper: #f7f4ea;
+  --color-muted: #667085;
+  --color-yellow: #ffd84d;
+  --shadow-pixel: 7px 7px 0 #18233a;
+}
+
+:root {
+  font-family: "Courier New", Courier, monospace;
+  color: #18233a;
+  background: #f7f4ea;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+a,
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.brand {
+  text-decoration: none;
+}
+
+.nav-link {
+  border: 2px solid transparent;
+  padding: 0.5rem 0.65rem;
+  color: #18233a;
+  font-size: 0.875rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.nav-link-active {
+  border-color: #18233a;
+  background: #ffd84d;
+  box-shadow: 3px 3px 0 #18233a;
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.button-primary,
+.button-secondary {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #18233a;
+  padding: 0.7rem 1rem;
+  font-weight: 900;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.button-primary {
+  background: #3567d4;
+  color: white;
+  box-shadow: 5px 5px 0 #18233a;
+}
+
+.button-secondary {
+  background: #f7f4ea;
+  color: #18233a;
+  box-shadow: 4px 4px 0 #18233a;
+}
+
+.button-primary:hover,
+.button-secondary:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 3px 3px 0 #18233a;
+}
+
+.value-box {
+  min-width: 78px;
+  border: 2px solid #18233a;
+  background: #dce8ff;
+  padding: 0.35rem 0.5rem;
+  text-align: center;
+  font-weight: 900;
+}
+
+.lab-slider {
+  width: 100%;
+  height: 24px;
+  accent-color: #3567d4;
+  cursor: pointer;
+}
+
+.status-light {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.status-light span {
+  width: 10px;
+  height: 10px;
+  border: 2px solid #18233a;
+  background: #ffd84d;
+}
+
+.circuit-grid {
+  background-image:
+    linear-gradient(#d9deea 1px, transparent 1px),
+    linear-gradient(90deg, #d9deea 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.circuit {
+  position: relative;
+  width: min(520px, 88%);
+  height: 240px;
+  border: 4px solid #18233a;
+}
+
+.battery {
+  position: absolute;
+  bottom: -24px;
+  left: 50%;
+  display: flex;
+  width: 82px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid #18233a;
+  background: #ffd84d;
+  transform: translateX(-50%);
+  z-index: 3;
+}
+
+.battery-plus {
+  position: absolute;
+  top: -18px;
+  font-size: 1rem;
+  font-weight: 900;
+}
+
+.battery strong {
+  font-size: 1.25rem;
+}
+
+.battery span:last-child {
+  margin-left: 2px;
+  font-size: 0.75rem;
+}
+
+.resistor {
+  position: absolute;
+  top: -26px;
+  left: 50%;
+  display: flex;
+  width: 110px;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid #18233a;
+  background: #dce8ff;
+  transform: translateX(-50%);
+  z-index: 3;
+}
+
+.resistor strong {
+  font-size: 0.75rem;
+}
+
+.electron-path {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.electron {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 2px solid #18233a;
+  background: #3567d4;
+  animation: circuit-flow var(--speed, 3s) linear infinite;
+}
+
+@keyframes circuit-flow {
+  0% { top: -7px; left: -7px; }
+  24% { top: -7px; left: calc(100% - 3px); }
+  49% { top: calc(100% - 3px); left: calc(100% - 3px); }
+  74% { top: calc(100% - 3px); left: -7px; }
+  100% { top: -7px; left: -7px; }
+}
+
+@media (max-width: 640px) {
+  .nav-link {
+    padding: 0.45rem;
+    font-size: 0.75rem;
+  }
+
+  .circuit {
+    width: 88%;
+    height: 220px;
+  }
+
+  .shadow-pixel {
+    box-shadow: 5px 5px 0 #18233a;
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "fisco-labs",
+  "version": "1.0.0",
+  "description": "FISCO LABS is an AI-powered virtual science laboratory that lets secondary/high school students ask a practical physics question and instantly receive an interactive 8-bit style experiment they can explore and modify.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b --pretty false"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/olaoluwaowaniyi-sudo/FISCO-LABS.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/olaoluwaowaniyi-sudo/FISCO-LABS/issues"
+  },
+  "homepage": "https://github.com/olaoluwaowaniyi-sudo/FISCO-LABS#readme",
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

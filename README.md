@@ -1,137 +1,161 @@
 # FISCO LABS
 
-### An AI-Powered Virtual Science Laboratory
+### Making scientific ideas visible, interactive, and explorable.
 
-FISCO LABS is an interactive virtual science laboratory designed to help secondary school students explore physics concepts through accessible, visual, and engaging digital experiments.
+FISCO LABS is being built as an AI-powered science learning and experimentation platform. Its long-term purpose is to help students understand scientific concepts through clear explanations, visual models, and interactive simulations—not text alone.
 
-The long-term vision is to allow students to get an immerse understanding of science topics and practicals through ultra high and dynamic stimulations that explains science concepts. But we are starting with a few concepts in Physics, then expand futher.
+**Current development status:** Day 2 complete — the first functional experiment, an interactive Ohm's Law circuit.
 
-**Current development stage:** Day 2 — Interactive Ohm's Law Experiment
+## Product Overview
 
----
+Scientific ideas can be difficult to understand when learners encounter them only as equations, text, or static diagrams. FISCO LABS aims to connect those explanations to visual and experimental experiences students can actively explore.
 
-## 🚀 Project Overview
+The platform's long-term scope is science broadly. Physics is the initial development and validation focus, not the limit of the product. The current application is an early prototype: its Ohm's Law experiment works, but AI-powered question understanding and experiment generation are not implemented.
 
-Learning physics can be challenging when students cannot easily visualize the concepts being taught.
+## The Problem FISCO LABS Addresses
 
-FISCO LABS aims to bridge this gap by providing a digital environment where students can explore physics concepts through virtual experiments.
+Students often need to reason about systems that are invisible, abstract, or changing: forces acting on an object, particles rearranging in a reaction, or biological processes interacting over time. A formula or static picture may describe a result without making the underlying behavior intuitive.
 
-FISCO LABS is being developed through focused milestones, progressing from its application foundation to interactive physics simulations and future AI-powered experiment generation.
+FISCO LABS is intended to help learners connect scientific explanations with models they can inspect, adjust, and learn from. Interactive experiences should support understanding, rather than prioritize visual effects for their own sake.
 
-## Current Features (Day 2)
+## Core Vision and Mission
 
-The application foundation now includes a live Ohm's Law circuit simulation.
+**Vision:** Make scientific concepts tangible and explorable through scientifically grounded, interactive learning.
 
-- **Home Page:** A landing page introducing the FISCO LABS physics experiment platform.
-- **Physics Question Input:** A text area labelled "Ask a physics question" where students can enter physics-related questions.
-- **Generate Experiment Interface:** An input-validation placeholder; AI-powered experiment generation is not connected yet.
-- **Ohm's Law Experiment Page:** A dedicated interactive circuit demonstrating the relationship between voltage, resistance, and current.
-- **Experiment Controls:** Live voltage (0–12V) and resistance (1–100 ohms) sliders.
-- **Live Calculation:** Current is calculated as `I = V / R` and shown to two decimal places in both the results and a digital ammeter.
-- **Pixel-Style Circuit:** Battery, resistor, bulb, and ammeter are connected in a responsive SVG diagram. Illustrative bulb brightness increases with normalized current; it does not represent actual bulb power or measured light output.
-- **Basic Navigation:** Navigation between the home page and the Ohm's Law experiment page.
-- **Responsive Interface:** A mobile-friendly foundation for different screen sizes.
-- **Retro-Inspired Design:** A clean interface influenced by classic 8-bit and pixel-style aesthetics.
+**Mission:** Develop a platform where students can ask questions, learn the principles behind an answer, and explore those principles through appropriate visual explanations, models, and virtual experiments.
 
-*Note: The circuit simulation and real-time Ohm's Law calculations are implemented. AI-powered experiment generation remains planned and is not currently connected to a backend.*
+In the future, AI may help interpret questions and shape learning experiences. Scientific accuracy, educational value, and clear explanations remain central to that vision. FISCO LABS is not yet a fully operational AI science laboratory.
 
-## 🧪 Planned Experiments
+## Scientific Disciplines in the Long-Term Vision
 
-The initial roadmap includes:
+The platform is designed to grow beyond its initial physics experiments. The following are examples of intended subject areas, not a list of implemented features.
 
-| Experiment | Physics Concept | Planned Stage |
-|---|---|---|
-| Ohm's Law | Electricity and resistance | Day 2 |
-| Projectile Motion | Motion and mechanics | Day 4 |
-| Simple Pendulum / Free Fall | Oscillations or motion | Day 5 |
+- **Physics:** Mechanics and motion; electricity and magnetism; waves and optics; energy and thermodynamics; modern physics.
+- **Chemistry:** Atomic and molecular structures; chemical bonding; reactions and equations; reaction dynamics.
+- **Biology:** Cell biology; anatomy and physiology; genetics; ecology; biological systems and processes.
+- **Further sciences:** The product vision remains open to additional disciplines and concepts as the platform develops.
 
-## 🛠️ Technology Stack
+## Intended Learning Experience
 
-The initial application is built around:
+The intended end-to-end experience is:
 
-- **React** — Frontend application framework.
-- **TypeScript** — Type-safe application development.
-- **Tailwind CSS** — User interface styling.
-- **Node.js and npm** — Development environment and package management.
-- **Git and GitHub** — Version control and source code hosting.
+1. A student asks a question about a scientific concept.
+2. AI interprets the question and identifies relevant scientific principles.
+3. The platform develops an appropriate explanation and visual learning experience.
+4. Where useful and technically appropriate, it presents an interactive 2D or 3D model.
+5. The student changes variables or conditions and observes how the modeled system responds.
+6. The experience explains the principles behind those observations.
 
-The technology stack may expand as additional functionality is introduced.
+This is a product direction, not a description of current functionality. The goal is educationally meaningful, scientifically grounded exploration—not simply attractive 3D graphics.
 
-## 💻 Running Locally
+## Current Development Status
+
+FISCO LABS is validating its technical and educational approach through selected physics concepts. The first experiment is intended to establish a foundation for accurate calculations, adjustable variables, clear visual feedback, and explanations that can accompany experimentation.
+
+The only functional experiment currently implemented is Ohm's Law. The home page accepts a question, but its Generate Experiment button provides input validation and a placeholder message; it does not invoke AI or generate an experiment.
+
+### Implemented Features
+
+**Day 1 — Application foundation**
+
+- React and TypeScript application shell built with Vite.
+- Home page with a physics question input.
+- Generate Experiment interface with input validation and an honest placeholder response.
+- Ohm's Law experiment page with voltage and resistance controls.
+- Navigation between the home page and experiment.
+- Responsive interface foundation.
+
+**Day 2 — Interactive Ohm's Law experiment**
+
+- Voltage slider from 0 to 12 V and resistance slider from 1 to 100 Ω.
+- Real-time current calculation using `I = V / R`, displayed to two decimal places.
+- Pixel-inspired circuit visualization with a battery, resistor, light bulb, and digital ammeter.
+- Ammeter reading synchronized with the calculated current.
+- Bulb brightness that varies with normalized current as an illustration only; it does not represent actual bulb power or measured light output.
+- Experiment explanation, formula, and live voltage, resistance, and current results.
+
+### Planned Capabilities
+
+These are areas for future development; they are not currently operational:
+
+- AI-assisted understanding of scientific questions and generation of learning experiences.
+- Additional physics simulations to validate the approach across different concepts.
+- Chemistry visualizations and experiments.
+- Biology visualizations and simulations.
+- Interactive 2D and, where educationally and technically appropriate, 3D scientific models.
+- More advanced simulation environments, guided experimentation, and educational explanations.
+
+Future physics work will help evaluate the approach before expanding into chemistry, biology, and other disciplines. No delivery dates are implied.
+
+## Technology Stack
+
+- **React** for the user interface.
+- **TypeScript** for typed application development.
+- **Vite** for development and production builds.
+- **Tailwind CSS** for utility-based styling, with CSS for the visual design.
+- **SVG** for the current circuit illustration.
+- **Node.js and npm** for local development and package management.
+
+## Installation and Local Development
 
 ### Prerequisites
 
-Ensure you have the following installed:
-
-- Node.js (LTS version recommended).
+- Node.js (an LTS release is recommended).
 - npm.
 - Git.
-- Visual Studio Code or another code editor.
 
-### Installation
-
-**1. Clone the repository**
+### Setup
 
 ```bash
 git clone https://github.com/olaoluwaowaniyi-sudo/FISCO-LABS.git
-```
-
-**2. Navigate into the project directory**
-
-```bash
-cd FISCO LABS
-```
-
-**3. Install dependencies**
-
-```bash
+cd FISCO-LABS
 npm install
-```
-
-**4. Start the development server**
-
-Check the scripts in `package.json` and run the appropriate command.
-
-For a project configured with a `start` script:
-
-```bash
-npm start
-```
-
-For a Vite project:
-
-```bash
 npm run dev
 ```
 
-Open the local URL displayed in your terminal to access FISCO LABS.
+Open the local URL printed by Vite in your browser.
 
-## 🗺️ Development Roadmap
+### Available Project Commands
 
-PixelLab is being developed through a seven-day execution plan.
+```bash
+npm run dev        # Start the local development server
+npm run typecheck  # Run the TypeScript check
+npm run build      # Type-check and create a production build
+npm run preview    # Preview the production build locally
+```
 
-- [x] Day 1: Foundation and React application shell.
-- [x] Day 2: Interactive Ohm's Law simulation.
-- [ ] Day 3: AI-powered physics question understanding.
-- [ ] Day 4: Projectile Motion experiment.
-- [ ] Day 5: Third experiment and educational explanations.
-- [ ] Day 6: Interface refinement and live deployment.
-- [ ] Day 7: Documentation, testing, and hackathon submission.
+## Project Structure
 
-## 🎯 Target Audience
+```text
+FISCO-LABS/
+├── index.html
+├── package.json
+├── package-lock.json
+├── postcss.config.js
+├── README.md
+├── tsconfig.json
+├── vite.config.ts
+└── src/
+    ├── App.tsx                 # Home page and hash-based navigation
+    ├── index.css               # Global styles and visual design
+    ├── main.tsx                # React application entry point
+    ├── OhmsLawExperiment.tsx   # Ohm's Law controls, calculation, and circuit
+    └── vite-env.d.ts           # Vite client type declarations
+```
 
-FISCO LABS is primarily designed for secondary school science students learning science subjects.
+## Contribution and Development
 
-Its goal is to make abstract science concepts easier to understand through interactive experimentation and visual learning.
+Contributions should preserve the distinction between implemented behavior and future plans. When adding an experiment, keep its scientific calculations explicit, make adjustable inputs and resulting values clear, and explain what visual indicators do—and do not—represent.
 
-## 🌱 Project Vision
+Before submitting a change, run:
 
-The long-term goal is to transform FISCO LABS into an AI-powered virtual science laboratory where students can explore science by asking questions, generating experiments, adjusting experimental variables, and observing how physical systems behave.
+```bash
+npm run typecheck
+npm run build
+```
 
-Instead of learning science through theory alone, students will be able to experiment, observe, and understand.
+The project currently has no automated test script. Please describe any new behavior and validation performed with a contribution.
 
----
+## Closing Vision
 
-**PixelLab** — Making Science Interactive.
-
-*An experimental learning project developed for Syntax Hacks 2026.*
+FISCO LABS is starting with physics to validate how interactive models can make scientific ideas easier to explore and understand. Over time, the ambition is to extend that approach across science—connecting thoughtful explanations with accurate, hands-on virtual experimentation.
